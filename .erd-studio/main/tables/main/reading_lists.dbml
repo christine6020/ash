@@ -1,0 +1,12 @@
+Table main.reading_lists {
+  user_id    uuid        [not null]
+  novel_id   uuid        [not null]
+  status     text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["status in (\'Want to Read\', \'Currently Reading\', \'Completed\', \'On Hold\', \'Dropped\')"]}}'
+  ]
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (user_id, novel_id) [pk]
+  }
+}

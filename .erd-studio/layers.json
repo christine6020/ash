@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "layers": [
+    {
+      "id": "main",
+      "label": "Main",
+      "abbreviation": "MAIN",
+      "color": "#6366f1",
+      "creatable": true,
+      "order": 1
+    }
+  ]
+}

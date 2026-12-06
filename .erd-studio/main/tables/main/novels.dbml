@@ -1,0 +1,40 @@
+Table main.novels [
+  meta_json: '{"dbml":{"indexes":[{"columns":["normalized_title","normalized_author"],"unique":true}],"checks":[{"name":"novels_state_check","expression":"state in (\'pending\', \'approved\', \'rejected\')"}]}}'
+] {
+  id                uuid        [pk, default: `gen_random_uuid()`]
+  title             text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["char_length(trim(title)) between 1 and 200"]}}'
+  ]
+  url               text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["url ~* \'^https?://\'"]}}'
+  ]
+  normalized_url    text        [unique]
+  author            text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["char_length(trim(author)) between 1 and 160"]}}'
+  ]
+  normalized_title  text
+  normalized_author text
+  genre             text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["genre in (\'Fantasy\', \'Romance\', \'Sci-Fi\', \'Mystery\', \'Horror\', \'Drama\', \'Action\', \'Slice of Life\')"]}}'
+  ]
+  platform          text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["platform in (\'Wattpad\', \'Royal Road\', \'Webnovel\', \'Scribble Hub\', \'AO3\', \'Other\')"]}}'
+  ]
+  status            text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["status in (\'Ongoing\', \'Completed\', \'Hiatus\')"]}}'
+  ]
+  cover             text
+  submitted_by      uuid
+  state             text        [
+    not null,
+    default: 'pending',
+    meta_json: '{"dbml":{"checks":["state in (\'pending\', \'approved\', \'rejected\')"]}}'
+  ]
+  created_at        timestamptz [not null, default: `now()`]
+}

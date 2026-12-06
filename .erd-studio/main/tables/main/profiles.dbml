@@ -1,0 +1,13 @@
+Table main.profiles {
+  id           uuid        [pk]
+  display_name text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["char_length(display_name) between 3 and 24"]}}'
+  ]
+  role         text        [
+    not null,
+    default: 'user',
+    meta_json: '{"dbml":{"checks":["role in (\'user\', \'admin\')"]}}'
+  ]
+  created_at   timestamptz [not null, default: `now()`]
+}

@@ -1,0 +1,20 @@
+// ERD Studio relationships: Refs only, split across relationships/ files however you like. Every table a Ref names has a use line here.
+use { table main.collection_novels } from '../tables/main/collection_novels.dbml'
+use { table main.collections }       from '../tables/main/collections.dbml'
+use { table main.novels }            from '../tables/main/novels.dbml'
+use { table main.profiles }          from '../tables/main/profiles.dbml'
+use { table main.reading_lists }     from '../tables/main/reading_lists.dbml'
+use { table main.reports }           from '../tables/main/reports.dbml'
+
+Ref: main.collection_novels.collection_id >? main.collections.id
+Ref: main.collection_novels.novel_id >? main.novels.id
+
+Ref: main.collections.user_id >? main.profiles.id
+
+Ref: main.novels.submitted_by >? main.profiles.id
+
+Ref: main.reading_lists.novel_id >? main.novels.id
+Ref: main.reading_lists.user_id >? main.profiles.id
+
+Ref: main.reports.novel_id >? main.novels.id
+Ref: main.reports.reporter_id >? main.profiles.id

@@ -1,0 +1,10 @@
+Table main.reports {
+  id          uuid        [pk, default: `gen_random_uuid()`]
+  novel_id    uuid        [not null]
+  reporter_id uuid        [not null]
+  type        text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["type in (\'Broken link\', \'Inappropriate\')"]}}'
+  ]
+  created_at  timestamptz [not null, default: `now()`]
+}

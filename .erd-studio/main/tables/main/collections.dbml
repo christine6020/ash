@@ -1,0 +1,9 @@
+Table main.collections {
+  id         uuid        [pk, default: `gen_random_uuid()`]
+  user_id    uuid        [not null]
+  name       text        [
+    not null,
+    meta_json: '{"dbml":{"checks":["char_length(trim(name)) between 1 and 80"]}}'
+  ]
+  created_at timestamptz [not null, default: `now()`]
+}

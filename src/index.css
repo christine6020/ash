@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{color-scheme:dark;--bg:#0c0c0e;--panel:#17171b;--line:#2a2a31;--vi:#8b7bd8;--tx:#e7e5ee;--mu:#8e8c99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{background:var(--bg);color:var(--tx);font-family:Inter,system-ui,sans-serif}
+.image-backdrop{min-height:100vh;background-position:center;background-size:cover;background-attachment:fixed}
+.serif{font-family:Fraunces,Georgia,serif}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--vi)}
+.in{background:#101013;border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem;width:100%;color:var(--tx)}
+.in:focus{outline:1px solid var(--vi)}
+.btn{background:var(--vi);color:#0c0c0e;border-radius:10px;padding:.5rem 1rem;font-weight:500;display:inline-flex;gap:.4rem;align-items:center}
+.btn2{border:1px solid var(--line);border-radius:10px;padding:.4rem .8rem;color:var(--tx);display:inline-flex;gap:.4rem;align-items:center}
+.btn2:hover{border-color:var(--vi)}
+.fade{animation:f .5s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+select.in option{background:#17171b}

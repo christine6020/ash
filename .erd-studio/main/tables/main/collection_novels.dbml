@@ -1,0 +1,8 @@
+Table main.collection_novels {
+  collection_id uuid        [not null]
+  novel_id      uuid        [not null]
+  created_at    timestamptz [not null, default: `now()`]
+  indexes {
+    (collection_id, novel_id) [pk]
+  }
+}
